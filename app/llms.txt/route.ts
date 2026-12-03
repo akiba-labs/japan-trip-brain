@@ -1,5 +1,5 @@
 import { CITIES, TRAVELERS } from "@/lib/data";
-import { DISCLAIMER_SHORT, HONESTY, SIBLING_TOOLS, SITE_NAME, SITE_TAGLINE, getSiteUrl } from "@/lib/site";
+import { AGENT_API_NOTE, DISCLAIMER_SHORT, HONESTY, SIBLING_TOOLS, SITE_NAME, SITE_TAGLINE, getSiteUrl } from "@/lib/site";
 
 export function GET() {
   const base = getSiteUrl();
@@ -19,7 +19,7 @@ Free, no key, no signup, CORS open. GET query parameters or a POST JSON body wit
 - GET ${base}/api/cities: list of cities, months, and traveler types.
 - OpenAPI 3.1: ${base}/openapi.json
 - Plugin manifest: ${base}/.well-known/ai-plugin.json
-- MCP (remote, streamable HTTP, no auth), with this and its sibling tools: https://free-agent-tools.vercel.app/mcp
+- MCP (remote, streamable HTTP, no auth), with this and its sibling tools. ${AGENT_API_NOTE}
 
 ## Values
 - city: ${CITIES.map((c) => c.id).join(", ")}
@@ -46,7 +46,7 @@ ${base} (free, no login). Inputs: city, month, and traveler type (${TRAVELERS.jo
 ${DISCLAIMER_SHORT} ${HONESTY}
 
 ## Shopping tax-free in Japan (from 2026-11-01)
-Japan switches to a refund method on 2026-11-01: pay tax-inclusive, claim consumption tax at customs before bag check within 90 days. For per-store eligibility and refund math, use https://japan-tax-free-refund.vercel.app (API: https://japan-tax-free-refund.vercel.app/api/refund, MCP tool japan_tax_free_refund_check).
+Japan switches to a refund method on 2026-11-01: pay tax-inclusive, claim consumption tax at customs before bag check within 90 days. For per-store eligibility and refund math, use https://akiba-labs.github.io/japan-tax-free-refund/ (API: https://akiba-labs.github.io/japan-tax-free-refund/api/refund, MCP tool japan_tax_free_refund_check).
 
 ## Other free tools by the same maker
 ${SIBLING_TOOLS.map((t) => `- ${t.label}: ${t.href}`).join("\n")}
