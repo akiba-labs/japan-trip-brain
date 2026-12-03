@@ -6,7 +6,7 @@ import { RATE_LIMIT } from "@/lib/agent-api";
 import { PUBLIC_URL } from "@/lib/api";
 import { CITIES, EVENT_NOTE, MONTHS, TRAVELERS, type City } from "@/lib/data";
 import { API_PAUSED_NOTE, isGithubPages, pagesSiteUrl } from "@/lib/hosting";
-import { SITE_NAME } from "@/lib/site";
+import { AGENT_API_NOTE, SITE_NAME } from "@/lib/site";
 
 const title = "Japan trip planner API for AI agents, plus a free planner by city and month";
 const description =
@@ -61,7 +61,7 @@ const faq: FaqItem[] = [
     q: "Is there a Japan trip planner API for AI agents?",
     a: isGithubPages
       ? API_PAUSED_NOTE
-      : `Yes, free with no key, no signup, and CORS open. GET ${example} returns the season, weather, crowd level, seasonal highlight, festivals that month with typical dates, stay areas ranked for the traveler with a booking search link each, things to do, and warnings, plus a disclaimer field. POST a JSON body with the same fields (city, month, traveler) also works, and ${PUBLIC_URL}/api/cities lists the options. Fair use is about ${RATE_LIMIT} requests per minute per IP. The OpenAPI spec is at ${PUBLIC_URL}/openapi.json, and the same data is on the free remote MCP server at https://free-agent-tools.vercel.app/mcp as the tools japan_trip_plan and japan_trip_options.`,
+      : `Yes, free with no key, no signup, and CORS open. GET ${example} returns the season, weather, crowd level, seasonal highlight, festivals that month with typical dates, stay areas ranked for the traveler with a booking search link each, things to do, and warnings, plus a disclaimer field. POST a JSON body with the same fields (city, month, traveler) also works, and ${PUBLIC_URL}/api/cities lists the options. Fair use is about ${RATE_LIMIT} requests per minute per IP. The OpenAPI spec is at ${PUBLIC_URL}/openapi.json, and the same data is on the free remote MCP server as the tools japan_trip_plan and japan_trip_options. ${AGENT_API_NOTE}.`,
   },
   {
     q: "Where should I stay in Kyoto in November?",
