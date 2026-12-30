@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
       { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
       { url: `${SITE_URL}/agents/`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+      { url: `${SITE_URL}/llms.txt`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
       { url: `${SITE_URL}/legal/disclaimer/`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     ];
   }

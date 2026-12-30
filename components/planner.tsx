@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CITIES, MONTHS, TRAVELERS, type Traveler } from "@/lib/data";
-import { API_PAUSED_NOTE, isGithubPages } from "@/lib/hosting";
+import { PAGES_STATIC_NOTE, isGithubPages } from "@/lib/hosting";
 import { buildPlan } from "@/lib/plan";
 
 const crowdColor = { low: "text-teal-200", medium: "text-amber", high: "text-rose-300" } as const;
@@ -114,7 +114,7 @@ export function Planner() {
 
       <p className="font-mono text-xs text-muted">
         {isGithubPages ? (
-          API_PAUSED_NOTE
+          PAGES_STATIC_NOTE
         ) : (
           <>
             Same answer as JSON for your AI agent: <a className="text-amber underline" href={apiPath}>{apiPath}</a>

@@ -18,7 +18,7 @@
  * 5. List pages that read searchParams (this repo: app/r) in EXTRA_STASH.
  *    Route handlers (route.ts/js) are stashed automatically.
  * 6. When NEXT_PUBLIC_GITHUB_PAGES=1, point /r links at the calculator
- *    and replace API/OpenAPI links with hosting.API_PAUSED_NOTE.
+ *    and replace API/OpenAPI links with hosting.PAGES_STATIC_NOTE.
  *    Prefix raw <a href="/..."> with withBasePath (next/link already
  *    applies basePath). Keep sitemap/robots/metadataBase on
  *    NEXT_PUBLIC_SITE_URL for the Pages build only.
@@ -142,16 +142,16 @@ function writeNojekyll() {
   writeFileSync(join(root, "out", ".nojekyll"), "");
 }
 
-function annotateLlms() {
-  const file = join(root, "out", "llms.txt");
-  if (!existsSync(file)) return;
-  const banner = [
-    "> Static GitHub Pages copy. The calculator on this site works.",
-    "> The agent API returns when hosting is back. The JSON API, OpenAPI, plugin manifest, share-result links, and preview images below are part of that API.",
-    "",
-    "",
-  ].join("\n");
-  writeFileSync(file, banner + readFileSync(file, "utf8"));
+function writePagesLlms(env) {
+  const written = spawnSync(
+    process.execPath,
+    ["--import", "tsx", join(root, "scripts", "write-pages-llms.ts")],
+    { cwd: root, env, stdio: "inherit" },
+  );
+  if (written.error) throw written.error;
+  if ((written.status ?? 1) !== 0) {
+    throw new Error("failed to write out/llms.txt for the GitHub Pages export");
+  }
 }
 
 process.on("SIGINT", () => {
@@ -178,7 +178,7 @@ try {
   code = built.status ?? 1;
   if (code === 0) {
     writeNojekyll();
-    annotateLlms();
+    writePagesLlms(env);
     const checked = spawnSync(
       process.execPath,
       [

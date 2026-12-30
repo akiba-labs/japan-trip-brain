@@ -1,7 +1,16 @@
 /** GitHub Pages static export. Unset for the Vercel build, so link helpers stay no-ops. */
 export const isGithubPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === "1";
 
-export const API_PAUSED_NOTE = "The agent API returns when hosting is back.";
+/** Live Vercel URLs already served by this app. Pages itself does not serve these routes. */
+export const VERCEL_APP_URL = "https://japan-trip-brain.vercel.app";
+export const VERCEL_API_PLAN_URL = `${VERCEL_APP_URL}/api/plan`;
+export const VERCEL_API_CITIES_URL = `${VERCEL_APP_URL}/api/cities`;
+export const VERCEL_OPENAPI_URL = `${VERCEL_APP_URL}/openapi.json`;
+export const VERCEL_PLUGIN_URL = `${VERCEL_APP_URL}/.well-known/ai-plugin.json`;
+
+/** Shown only when NEXT_PUBLIC_GITHUB_PAGES=1. The Vercel build does not render this. */
+export const PAGES_STATIC_NOTE =
+  `This planner page is static on GitHub Pages. The keyless JSON API, OpenAPI, and plugin manifest are live at ${VERCEL_API_PLAN_URL}, ${VERCEL_API_CITIES_URL}, ${VERCEL_OPENAPI_URL}, and ${VERCEL_PLUGIN_URL}.`;
 
 /** Site origin for this build. Falls back to the Vercel URL when Pages env is unset. */
 export function pagesSiteUrl(fallback: string): string {
